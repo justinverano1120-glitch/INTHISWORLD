@@ -1,0 +1,211 @@
+Build a complete, self-contained, interactive 3D web game and educational presentation app (single-file HTML/CSS/JavaScript using Three.js r128, Tailwind CSS, and Google Fonts) that authentically replicates the **ROBLOX** aesthetic, architecture, UI, and the viral **"IN THIS WORLD..." Roblox story format**, designed for a Senior High School classroom report on **Filipino sa Piling Larang (Akademik) — Aralin 7: Pagsulat ng Panukalang Proyekto**.
+
+====================================================================
+1. AUTHENTIC ROBLOX VISUALS, ARCHITECTURE & AVATAR SYSTEM
+====================================================================
+- **Roblox Building Style:** Construct the entire 3D environment out of classic and modern Roblox block parts (`Part` primitives) featuring procedural **Roblox plastic stud textures** on ground baseplates, concrete walls, asphalt roads, grass tiles, and roofs. Include classic Roblox SpawnLocation pads, low-poly blocky Roblox clouds drifting in a bright skybox, and clean ambient + directional sunlight with soft shadows.
+- **Playable Blocky Roblox Avatar (R6/R15 Style):**
+  - Build an articulated blocky Roblox character with a rectangular torso, blocky swinging arms and legs, cylindrical/blocky head with a classic Roblox happy face decal, and Filipino-themed Roblox accessories (such as a yellow Barangay Engineer hard hat, STEM student backpack, and barong-inspired patterned shirt).
+  - Smooth walking limb-swing animation, jumping (`Spacebar`), WASD / Arrow Key movement, click-to-walk ground indicator, and third-person mouse-drag camera orbit.
+- **Authentic Roblox UI Chrome:**
+  - Top-left Roblox tilt-square menu icon, Chat toggle, a **"🗺️ Isometric City View" (Zoom Out to Map)** button, and a **"📖 Buong Aralin (Full Text Codex)"** button so the presenter can easily navigate during a live class report.
+  - Bottom Roblox inventory/hotbar (`[1]`–`[6]`) corresponding to the 6 lesson zones for instant teleporting or reference.
+  - Classic white rounded **Roblox Chat Bubbles** floating above NPCs and landmarks, plus Roblox-style **`[E]` ProximityPrompts** when the avatar approaches interactive stations.
+
+====================================================================
+2. GAME FLOW & "IN THIS WORLD..." ROBLOX LAUNCHER
+====================================================================
+**STAGE 1: "IN THIS WORLD..." ROBLOX STORY LAUNCHER (MAIN MENU)**
+- Replicate the viral *"In This World..."* Roblox storytelling video format with dramatic presentation, sleek dark-slate Roblox UI cards, **Start / Play Game**, and **Settings** (Camera Sensitivity, Sound/SFX Toggle, Graphics Quality, Controls Guide).
+- When the user clicks **Play / Start Game**, display a horizontal carousel of **"In This World..." Story Cards** in classic Roblox style:
+  1. **CARD 1 (FEATURED & PLAYABLE — Front and Center with glowing green Roblox PLAY button):**
+     - **Title:** *"In this world, the Philippines had proper flood control."*
+     - **Subtitle:** *Aralin 7: Pagsulat ng Panukalang Proyekto — Barangay Bacao, General Trias, Cavite*
+     - **Narration Hook Banner:** *"Sa mundong ito, walang bahang sumisira sa tahanan at pananim dahil sa maayos, tapat, at sistematikong Panukalang Proyekto..."*
+  2. **CARD 2 (Teaser / Locked Roblox Lore Card):**
+     - **Title:** *"In this world, it rains shirts from the sky."*
+     - **Badge:** *Locked — Play the Main Report World First!*
+  3. **CARD 3 (Teaser / Locked Roblox Lore Card):**
+     - **Title:** *"In this world, people only have a limited time to talk."*
+     - **Badge:** *Locked — Play the Main Report World First!*
+  4. **CARD 4 (Bonus Lore Card):**
+     - **Title:** *"In this world, every project budget has zero erasures."*
+     - **Badge:** *Locked — Play the Main Report World First!*
+
+**STAGE 2: ISOMETRIC FLOATING FILIPINO CITY DIORAMA (OVERVIEW MAP)**
+- Clicking **PLAY** on *"In this world, the Philippines had proper flood control"* transitions into a **high-angle isometric 3D floating island city diorama** (inspired by a clean low-poly isometric grid city, upgraded into a vibrant, unmistakably **Filipino Roblox town representing Barangay Bacao, General Trias, Cavite**):
+  - **Filipino City & Flood-Control Landmarks:**
+    - A mountain-fed river running through the island, protected by a newly engineered **concrete Breakwater / River Retaining Wall** holding back the water so the town stays completely dry and safe.
+    - **Barangay Bacao Hall** with a flying Philippine flag, a **Covered Basketball Court**, colorful **Sari-Sari Stores**, a **Barangay Health Center**, **Jeepneys and Tricycles** driving along studded asphalt roads, **Agricultural Rice Fields (*Palayan*)** with farmers, emerging factories on the edge of town, streetlights, trees, parks, and tiny blocky **Roblox NPC residents** walking around happily.
+    - Clean isometric HUD overlays: a compact top-left badge (`"ARALIN 7 • BARANGAY BACAO"`) and a sleek bottom quick-select bar.
+  - **6 Hovering Clickable Roblox Chat Bubbles Over the City:**
+    - Floating above the 6 key landmarks on the isometric island are interactive **Roblox Speech Bubble Pins (`💬`)** with clear labels:
+      1. **Bubble 1 (Over Barangay Bacao Hall):** `1. Panimula at Kahulugan ng Panukalang Proyekto`
+      2. **Bubble 2 (Over the Mountain River & Residential Houses):** `2. Pagsulat ng Panimula at Pagpapahayag ng Suliranin`
+      3. **Bubble 3 (Over the Breakwater Engineering Site):** `3. Katawan: Layunin (SIMPLE) at Plano ng Dapat Gawin`
+      4. **Bubble 4 (Over the Bidding & Treasury Pavilion):** `4. Katawan: Badyet at mga Dapat Tandaan`
+      5. **Bubble 5 (Over the Rice Fields & Community Plaza):** `5. Benepisyo ng Proyekto at mga Makikinabang Nito`
+      6. **Bubble 6 (Over the Balangkas Monument & School Arena):** `6. Balangkas, Halimbawa (Brgy. Bacao), at Pagsasanay`
+
+**STAGE 3: SMOOTH CAMERA ZOOM-IN & PLAYABLE ROBLOX AVATAR EXPLORATION**
+- When the user clicks **any hovering Roblox Chat Bubble** on the isometric city:
+  - The 3D camera **smoothly zooms down** from the isometric diorama right into the street level behind the **playable Roblox avatar** spawned at that landmark!
+  - At each landmark, the player can walk around, talk to **Roblox NPCs** (e.g., *Leah Grace L. Delgado*, *Kapitan ng Barangay*, *Civil Engineer*, *Ingat-Yaman / Treasurer*, *Magsasaka*, *Estudyante*), and press `[E]` or click on **glowing Roblox Info Pedestals / Billboards** to open a clean, high-contrast, readable **Roblox Presentation Board** containing the exact Tagalog lesson text for that topic.
+  - The presenter can either walk across the town to visit the other zones OR click **"🗺️ Isometric City View"** in the top bar at any time to smoothly zoom back out to the floating city map and click the next hovering chat bubble.
+
+====================================================================
+3. COMPLETE TAGALOG LESSON CONTENT (MUST BE 100% INCLUDED IN-GAME)
+====================================================================
+Ensure ALL of the following Tagalog text from **Aralin 7: Pagsulat ng Panukalang Proyekto** is accurately and completely included across the 6 interactive landmark stations and the full-text Codex without omitting any detail, citation, example, or exercise:
+
+---
+### ZONE 1: PANIMULA AT KAHULUGAN NG PANUKALANG PROYEKTO
+*(Location: Barangay Bacao Hall Plaza)*
+- **Mahalagang Tanong:** Bakit mahalagang matutuhan ang wastong paraan ng pagsulat ng panukalang proyekto?
+- **Pagpapalalim na Gawain:** Sa araling ito, bubuo ka ng sarili mong panukalang proyekto para sa inyong paaralan o sa pamayanang kinabibilangan.
+- **Pangkalahatang Ideya:** Sa mundong ating ginagalawan sa kasalukuyan ay may mga pangyayaring dapat pag-ukulan ng pansin lalo na kung ito ay nagdudulot ng suliranin sa maraming tao. Ito ay maaaring mga kakulangan sa isang bagay na nangangailangan ng agarang pagtugon, paglulunsad ng pagbabago ukol sa naghaharing sistema o patakaran, pagsasagawa ng isang programa upang higit na mapabuti ang kondisyon ng isang samahan o gawain, o kaya naman ay pagpapanukala ng solusyon para sa nararanasang suliranin.
+- **Ano ang Panukalang Proyekto?**
+  - **Paghahambing sa Feasibility Study:** Halos katulad ng paggawa ng *feasibility study* para sa isang *club*, *student organization*, o *barangay council*, ngunit ang panukalang proyekto ay **higit na sistematiko at pinag-aralan**.
+  - **Ayon kay Dr. Phil Bartle** (*The Community Empowerment Collective* — isang samahang tumutulong sa mga *nongovernmental organization* (NGO) sa paglikha ng mga pag-aaral sa pangangalap ng pondo): Ang panukala ay isang *proposal* na naglalayong ilatag ang mga plano o adhikain para sa isang komunidad o samahan. Nangangahulugan itong isang kasulatan ng mungkahing naglalaman ng mga plano ng gawaing ihaharap sa tao o samahang pag-uukulan nitong siyang tatanggap at magpapatibay nito.
+  - **Ayon kay Besim Nebiu** (*Developing Skills of NGO Project Proposal Writing*): Ang panukalang proyekto ay isang detalyadong deskripsiyon ng mga inihahaing gawaing naglalayong lumutas ng isang problema o suliranin.
+  - **Mahahalagang Katangian sa Pagsulat:**
+    - Nangangailangan ng kaalaman, kasanayan, at sapat na pagsasanay.
+    - Kailangang maging **tapat na dokumento** na ang pangunahing layunin ay makatulong at makalikha ng positibong pagbabago.
+    - **Ayon kay Bartle (2011):** Kailangan nitong magbigay ng impormasyon at makahikayat ng positibong pagtugon mula sa pinag-uukulan nito. **Walang lugar sa sulating ito ang pagsesermon, pagyayabang, o panlilinlang**; sa halip, ito ay kailangang maging tapat at totoo sa layunin nito.
+- **Tatlong Mahahalagang Bahagi (Ayon kina Jeremy Miner at Lynn Miner, 2008, *A Guide to Proposal Planning and Writing*):**
+  - a. Pagsulat ng Panimula ng Panukalang Proyekto
+  - b. Pagsulat ng Katawan ng Panukalang Proyekto
+  - c. Paglalahad ng Benepisyo ng Proyekto at Mga Makikinabang Nito
+
+---
+### ZONE 2: PAGSULAT NG PANIMULA AT PAGPAPAHAYAG NG SULIRANIN
+*(Location: Mountain Riverbank & Flood-Protected Houses)*
+- **A. Pagsulat ng Panimula ng Panukalang Proyekto:**
+  - **Unang Hakbang — Pagtukoy sa Pangangailangan:** Bago lubusang isulat ang panukalang proyekto, tukuyin ang tunay na pangangailangan ng komunidad, samahan, o kompanyang pag-uukulan ng *project proposal*. Ang pangangailangan ang magiging batayan ng isusulat na panukala.
+  - **Mga Gabay na Tanong sa Pagmamasid sa Pamayanan o Kompanya:**
+    1. Ano-ano ang mga pangunahing suliraning dapat lapatan ng agarang solusyon?
+    2. Ano-ano ang mga pangangailangan ng pamayanan o samahan na nais mong gawan ng panukalang proyekto?
+  - **Halimbawa ng Pagtukoy sa Suliranin at Pangangailangan (Barangay Pagkakaisa):**
+    1. **Paglaganap ng sakit na dengue**
+       - a. Pagtuturo sa mga mamamayan tungkol sa pangangalaga sa kalinisan ng kapaligiran upang maiwasan ang paglaganap ng dengue
+       - b. Pagsasagawa ng *fumigation* apat na beses sa isang taon
+    2. **Kakulangan sa suplay ng tubig**
+       - a. Pagtuturo sa mga mamamayan sa wastong paggamit at pagtitipid ng tubig
+       - b. Pagpapagawa ng poso para sa bawat purok ng barangay
+  - **Iba Pang Karaniwang Suliranin:**
+    - **Sa mga Pamayanan:** Kakulangan sa maayos na mga ilaw sa kalsada, kawalan ng *basketball court* para sa mga kabataan, kakulangan ng mga *health center* sa mga makabagong gamit at gamot.
+    - **Sa mga Kompanya o Institusyon:** Kakulangan sa *conference room*, kakulangan sa maayos na daloy ng komunikasyon sa bawat opisina, kakulangan ng pondo para sa mga proyekto.
+  - **Pagpapahayag ng Suliranin:**
+    - Magbigay-tuon lamang sa **isang solusyon** na sa palagay mo ay higit na mahalagang bigyang-pansin. Dito iikot ang isusulat na proyekto.
+    - Ang panimula ay dapat **malinaw, maikli, at direkta o hindi paligoy-ligoy**. Makikita rito ang maikling paglalarawan ng pamayanan, ang suliraning nararanasan nito, ang pangangailangan nito upang masolusyonan ang nabanggit na suliranin, at ang mga benepisyo o kabutihang maaaring idulot nito.
+
+---
+### ZONE 3: KATAWAN — LAYUNIN (SIMPLE) AT PLANO NG DAPAT GAWIN
+*(Location: Concrete Breakwater Engineering Site)*
+- **B. Pagsulat ng Katawan ng Panukalang Proyekto** (Binubuo ng layunin, planong dapat gawin, at badyet):
+- **1. Layunin:**
+  - Makikita rito ang mga bagay na gustong makamit o ang pinaka-adhikain ng panukala. Kailangang maging tiyak ang layunin at isulat batay sa mga **inaasahang resulta** ng panukalang proyekto at hindi batay sa kung paano makakamit ang mga resultang ito.
+  - **Ayon kina Jeremy Miner at Lynn Miner (2008), ang layunin ay kailangang maging SIMPLE:**
+    - **S — Specific:** Nakasaad ang bagay na nais makamit o mangyari sa panukalang proyekto.
+    - **I — Immediate:** Nakasaad ang tiyak na petsa kung kailan ito matatapos.
+    - **M — Measurable:** May basehan o patunay na naisakatuparan ang nasabing proyekto.
+    - **P — Practical:** Nagsasaad ng solusyon sa binanggit na suliranin.
+    - **L — Logical:** Nagsasaad ng paraan kung paano makakamit ang proyekto.
+    - **E — Evaluable:** Masusukat kung paano makatutulong ang proyekto.
+- **2. Plano ng Dapat Gawin (*Plan of Action*):**
+  - Talaan ng mga gawain o *plan of action* na naglalaman ng mga hakbang na isasagawa upang malutas ang suliranin.
+  - Mahalagang maiplano ito nang mabuti ayon sa **tamang pagkakasunod-sunod** ng pagsasagawa nito kasama ang mga taong kakailanganin, maging **makatotohanan o *realistic***, at isaalang-alang ang badyet.
+  - Isama sa talatakdaan ng gawain ang petsa kung kailan matatapos ang bawat bahagi ng plano at kung ilang araw ito gagawin (o ilagay ang linggo o buwan kung hindi tiyak ang mismong araw). Makatutulong ang paggamit ng *chart* o kalendaryo.
+
+---
+### ZONE 4: KATAWAN — BADYET AT MGA DAPAT TANDAAN
+*(Location: Contractor Bidding & Barangay Treasury Pavilion)*
+- **3. Badyet:**
+  - Isa sa pinakamahalagang bahagi ng anumang panukalang proyekto ang wasto at tapat na paglalatag ng kakailanganing badyet—ang talaan ng mga gastusin na kakailanganin sa pagsasakatuparan ng layunin.
+  - Mahalagang mapag-aralan itong mabuti upang makatipid sa mga gugugulin:
+    - Magsagawa ng *bidding* sa mga *contractor* (maaaring magkaroon ng tatlo o higit pang *bidders* na pagpipilian) at ibigay o ipagkatiwala ang proyekto sa *contractor* na magbibigay ng pinakamababang halaga ng badyet.
+    - Maghanap ng murang bilihan para sa mga karagdagang kagamitan o materyales.
+    - Huwag kaligtaang isama sa talaan ng badyet ang iba pang gastusin tulad ng suweldo ng mga manggagawa, *allowance* para sa mga magbabantay sa pagsasagawa nito, at iba pa.
+  - **Mga Mahahalagang Bagay na Dapat Tandaan sa Paggawa ng Badyet** *(mula sa modyul na "Paghahanda ng Isang Simpleng Proyekto" — http://eskwelanaga.files.wordpress.com/2011/02/)*:
+    - **a.** Gawing simple at malinaw ang badyet upang madali itong maunawaan ng ahensiya o sangay ng pamahalaan o institusyon na mag-aaproba at magsasagawa nito.
+    - **b.** Pangkatin ang mga gastusin ayon sa klasipikasyon nito upang madaling sumahin ang mga ito.
+    - **c.** Isama sa iyong badyet maging ang huling sentimo. Ang mga ahensiya, sangay ng pamahalaan, o maaaring kompanya na magtataguyod ng nasabing proyekto ay kadalasang nagsasagawa rin ng pag-aaral para sa itataguyod nilang *proposal*.
+    - **d.** Siguraduhing wasto o tama ang ginawang pagkukuwenta ng mga gastusin. **Iwasan ang mga bura o *erasure*** sapagkat ito ay nangangahulugan ng integridad at karapat-dapat na pagtitiwala para sa iyo.
+
+---
+### ZONE 5: BENEPISYO NG PROYEKTO AT MGA MAKIKINABANG NITO
+*(Location: Barangay Bacao Rice Fields, Farms & Community Plaza)*
+- **C. Paglalahad ng Benepisyo ng Proyekto at Mga Makikinabang Nito:**
+  - Kadalasan, ang panukalang proyekto ay naaaprobahan kung malinaw na nakasaad dito kung sino ang matutulungan ng proyekto at kung paano ito makatutulong sa kanila.
+  - Maaaring ang makinabang nito ay mismong lahat ng mamamayan ng isang pamayanan, ang mga empleyado ng isang kompanya, o kaya naman ay miyembro ng isang samahan.
+  - Mahalagang maging **espesipiko** sa tiyak na grupo ng tao o samahang makikinabang sa pagsasakatuparan ng layunin (Halimbawa: ang mga bata, kababaihan, mga magsasaka, mahihirap na pamilya, mga negosyante, at iba pa).
+  - Maaari na ring isama sa bahaging ito ang **katapusan o kongklusyon** ng iyong panukala kung saan maaaring ilahad ang mga dahilan kung bakit dapat aprobahan ang ipinasang panukalang proyekto.
+
+---
+### ZONE 6: BALANGKAS, HALIMBAWA NG BARANGAY BACAO, AT MGA PAGSASANAY
+*(Location: Barangay School & Balangkas Monument)*
+- **1. Balangkas ng Panukalang Proyekto:**
+  - **Karagdagang Bahagi (Ayon kay Besim Nebiu, 2002, *Developing Skills & NGO's Project Proposal Writing*):**
+    - **Abstrak o *Executive Summary*:** Bahagi ng panukalang proyekto lalo na kung medyo may kahabaan ang isinulat na papel; nakatutulong sa mga abalang opisyal na kailangang magbasa ng maraming panukala.
+    - **Mga Kalakip o *Appendices*:** Sa ibang pormat, inilalagay sa dulo ng panukala ang mahahalagang sipi ng datos o dokumento upang higit na maging sistematiko at organisado ang presentasyon (hal. mga liham na ginamit para sa pagpapahintulot o pagpapatibay ng panukala, detalye ng badyet tulad ng pinanggalingan ng pondo o *donor*, at iba pa).
+  - **Payak na Balangkas para sa Pagsulat ng Panukalang Proyekto (8 Bahagi):**
+    1. **Pamagat ng Panukalang Proyekto** — Kadalasan, ito ay hinango mismo sa inilahad na pangangailangan bilang tugon sa suliranin.
+    2. **Nagpadala** — Naglalaman ito ng tirahan ng sumulat ng panukalang proyekto.
+    3. **Petsa** — O araw kung kailan ipinasa ang panukalang papel. Isinasama rin sa bahaging ito ang tinatayang panahon kung gaano katagal gagawin ang proyekto.
+    4. **Pagpapahayag ng Suliranin** — Dito nakasaad ang suliranin at kung bakit dapat maisagawa o maibigay ang pangangailangan.
+    5. **Layunin** — Naglalaman ito ng mga dahilan o kahalagahan kung bakit dapat isagawa ang panukala.
+    6. **Plano ng Dapat Gawin** — Dito makikita ang talaan ng pagkakasunod-sunod ng mga gawaing isasagawa para sa pagsasakatuparan ng proyekto gayundin ang petsa at bilang ng araw na gagawin ang bawat isa.
+    7. **Badyet** — Ito ang kalkulasyon ng mga guguling gagamitin sa pagpapagawa ng proyekto.
+    8. **Paano Mapakikinabangan ng Pamayanan/Samahan ang Panukalang Proyekto** — Kadalasan, ito rin ang nagsisilbing kongklusyon ng panukala kung saan nakasaad dito ang mga taong makikinabang ng proyekto at benepisyong makukuha nila mula rito.
+
+- **2. Kabuoang Halimbawa ng Panukalang Proyekto (Ipakita bilang buong pormal na dokumento):**
+  - **Pamagat:** PANUKALA SA PAGPAPAGAWA NG BREAKWATER PARA SA BARANGAY BACAO
+  - **Mula kay:** Leah Grace L. Delgado
+  - **Tirahan:** 324 Purok 10, Tiburcio Luna Avenue, Barangay Bacao, General Trias, Cavite
+  - **Petsa:** Ika-11 ng Disyembre, 2015
+  - **Haba ng Panahong Gugulin:** 3 buwan at kalahati
+  - **I. Pagpapahayag ng Suliranin:**
+    Isa ang Barangay Bacao sa mabilis na umuunlad na barangay ng bayan ng General Trias sa Cavite. Ito ay nananatiling pamayanang agrikultural bagama't unti-unti na ring nagsusulputan ang mga pabrika sa lugar nito.
+    Isa sa mga suliraning nararanasan ng Barangay Bacao sa kasalukuyan ay ang malaking pagbaha tuwing panahon ng tag-ulan. Ito ay nagdudulot ng malaking problema sa mga mamamayan tulad ng pagkasira ng kanilang mga bahay, kagamitan, at maging ng mga pananim. Ang pangunahing sanhi ng pagbaha ay ang pag-apaw ng tubig sa ilog na nanggagaling sa bundok.
+    Dahil dito, nangangailangan ang barangay ng isang *breakwater* o pader na pipigil sa mabilis na pag-apaw ng tubig mula sa ilog. Kung ito ay maipatatayo, tiyak na di na kakailanganin pang ilikas ang mga mamamayan sa ligtas na lugar. Higit sa lahat, maiiwasan din ang patuloy na pagguho ng mga lupa sa tabi ng ilog. Kailangang maisagawa na ang proyektong ito sa madaling panahon para sa kapakanan at kaligtasan ng mga mamamayan.
+  - **II. Layunin:**
+    Makapagpagawa ng *breakwater* o pader na makatutulong upang mapigilan ang pag-apaw ng tubig sa ilog upang matiyak ang kaligtasan ng mga mamamayan at maging ang kanilang mga ari-arian at hanapbuhay sa susunod na mga buwan.
+  - **III. Plano ng Dapat Gawin:**
+    1. Pagpapasa, pag-aaproba, at paglalabas ng badyet *(7 araw)*
+    2. Pagsasagawa ng *bidding* mula sa mga *contractor* o mangongontrata sa pagpapagawa ng *breakwater* o pader *(2 linggo)* — Ang mga *contractor* ay inaasahang magpapasa o magsusumite ng kani-kanilang tawad para sa pagpapatayo ng *breakwater* kasama ang gagamiting plano para dito.
+    3. Pagpupulong ng konseho ng barangay para sa pagpili ng *contractor* na gagawa ng *breakwater* *(1 araw)* — Gagawin din sa araw na ito ang opisyal na pagpapahayag ng napiling *contractor* para sa kabatiran ng nakararami.
+    4. Pagpapatayo ng *breakwater* sa ilalim ng pamamahala ng konseho ng Barangay Bacao *(3 buwan)*
+    5. Pagpapasinaya at pagbabasbas ng *breakwater* *(1 araw)*
+  - **IV. Badyet (Formatted Table):**
+    - *I. Halaga ng pagpapagawa ng breakwater batay sa isinumite ng napiling contractor (kasama na rito ang lahat ng materyales at suweldo ng mga trabahador):* **PHP 3,200,000.00**
+    - *II. Gastusin para sa pagpapasinaya at pagbabasbas nito:* **PHP 20,000.00**
+    - **Kabuoang Halaga:** **PHP 3,220,000.00**
+  - **V. Benepisyo ng Proyekto at mga Makikinabang Nito:**
+    Ang pagpapatayo ng *breakwater* o pader sa ilog ay magiging kapaki-pakinabang sa lahat ng mamamayan ng Barangay Bacao. Ang panganib sa pagkawala ng buhay dahil sa panganib na dulot ng baha ay masosolusyunan. Di na makararanas ang mga mamamayan ng pagkasira ng kanilang tahanan at mga kagamitan na tunay na nagdudulot ng malaking epekto sa kanilang pamumuhay. Higit sa lahat, magkakaroon na ng kapanatagan ang puso ng bawat isa tuwing sasapit ang tag-ulan dahil alam nilang hindi agad aapaw ang tubig sa ilog sa tulong ng mga ipatatayong mga pader.
+    Mababawasan din ang trabaho at alalahanin ng mga opisyales ng barangay sa paglilikas ng mga pamilyang higit na apektado ng pagbaha sa tuwing lumalaki ang tubig sa ilog. Gayundin, maiiwasan ang pagkasira ng pananim ng mga magsasaka na karaniwang pinagkukunan ng hanapbuhay ng mga mamamayan nito.
+    Tiyaking ligtas ang buhay ng mga mamamayan ng Barangay Bacao. Ipagawa ang *breakwater* o pader na kanilang magsisilbing proteksiyon sa panahon ng tag-ulan.
+
+- **3. Interactive Textbook Exercises & Mini-Games (Include all 4 activities):**
+  - **A. Simulan Natin (Interactive Pyramid Diagram — Mula Tuktok Pababa):**
+    - Prompt: *"Anong pinakahuling proyekto sa inyong paaralan o pamayanan ang iyong nabalitaan o natatandaang nagdulot ng malaking pakinabang para sa iyo at sa maraming tao? Ibahagi o ipahayag mo ang ilang mahahalagang bagay hinggil sa nasabing proyekto sa pamamagitan ng pagkompleto sa Pyramid Diagram."*
+    - 6 Pyramid Tiers (Top to Bottom): (1) Pangalan/Pamagat ng Proyekto, (2) Nagpanukala o nanguna sa proyekto, (3) Lugar kung saan isinagawa o ipinatupad, (4) Petsa ng pagpapatupad, (5) Tao/mga taong nagpapatupad/nagsasagawa ng proyekto, (6) Pakinabang o magandang dulot ng proyekto.
+  - **B. Gawin Mo Muna (Unang Pagninilay):**
+    - *"Sa mga nabasa mo tungkol sa panukalang proyekto at pagsulat ng panimula nito, alin sa mga ito ang nais mo pang maliwanagan at tila mahihirapan kang gawin sa iyong palagay?"*
+  - **C. Subukin Mo Muna (Interactive 10-Item Tama o Mali Quiz with Score & Answer Key):**
+    1. Ang panukalang proyekto ay hindi maaaring maihalintulad sa isang *feasibility study* dahil sa magkaibang-magkaiba ang mga ito. -> **MALI**
+    2. Ang panukalang proyekto ay isang detalyadong deskripsiyon ng mga inihahaing gawaing naglalayong lumutas ng isang problema o suliranin. -> **TAMA**
+    3. Ang panukalang proyekto ay mahalagang maging tapat sa nilalaman nito upang talagang makatulong at makalikha ng positibong pagbabago. -> **TAMA**
+    4. May mga pagkakataong maaaring magsermon o magbigay ng magagandang suhestiyon sa pagsulat ng panukalang proyekto upang maging kawili-wili ito. -> **MALI**
+    5. Ang pangangailangan ang magiging batayan sa pagsulat ng isang panukalang proyekto. -> **TAMA**
+    6. Madali lamang ang paggawa ng isang panukalang proyekto dahil wala gaanong detalyeng pangangailangan sa pagsulat nito. -> **MALI**
+    7. Ang layunin, planong dapat gawin, at badyet ay mahalagang sangkap ng katawan ng panukalang proyekto. -> **TAMA**
+    8. Sa bahagi ng layunin makikita ang bagay na gustong makamit o pinaka-adhikain ng panukala. -> **TAMA**
+    9. Mahalagang maisama sa talatakdaan ng gawain ang petsa kung kailan matatapos ang bawat bahagi ng plano at kung ilang araw ito gagawin. -> **TAMA**
+    10. Mahalagang mapag-aralang mabuti ang badyet upang makatipid sa mga gugugulin. -> **TAMA**
+  - **D. Gawin Mo Muna (Pagsusuri sa Panukala ng Barangay Bacao):**
+    - Interactive Analysis Table starting with the prompt: *"Suriin ang Panukala sa Pagpapagawa ng Breakwater para sa Barangay Bacao sa pamamagitan ng pagkompleto sa talahanayan: Tungkol saan ang panukalang proyekto? (Pagsuri at Paliwanag)"* — include a toggleable "Ipakita ang Gabay na Sagot" button so the presenter can discuss it with the class.
+
+====================================================================
+4. QUALITY & PRESENTATION POLISH
+====================================================================
+- Make the UI crisp, responsive, and easy to read on a classroom projector (large legible Tagalog text inside modals, high contrast, smooth camera transitions, subtle Web Audio API Roblox-style click/jump/pop sound effects with mute toggle, and zero runtime errors).

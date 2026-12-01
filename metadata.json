@@ -1,0 +1,8 @@
+{
+  "name": "In This World: Aralin 7 — Barangay Bacao",
+  "description": "Interactive 3D Roblox-inspired classroom game and presentation for Filipino sa Piling Larang (Akademik) — Aralin 7: Pagsulat ng Panukalang Proyekto.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matchstick Math Puzzle Game</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Fredoka', sans-serif;
+      background: radial-gradient(circle at top, #fffbeb 0%, #fef3c7 55%, #fde68a 100%);
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Warm Tabletop Card */
+    .tabletop-card {
+      background: #fffdf9;
+      border: 4px solid #f59e0b;
+      box-shadow: 0 18px 0 #d97706, 0 26px 40px rgba(146, 64, 14, 0.22);
+      border-radius: 32px;
+      position: relative;
+    }
+
+    /* Felt/Wood Play Mat inside the card */
+    .play-mat {
+      background: linear-gradient(145deg, #2b4c3f 0%, #1e382e 100%);
+      border: 4px solid #162b23;
+      box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.45), 0 4px 0 rgba(255, 255, 255, 0.6);
+      border-radius: 24px;
+      position: relative;
+    }
+
+    /* 7-Segment Digit Container */
+    .digit-box {
+      position: relative;
+      width: 68px;
+      height: 124px;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .digit-box {
+        width: 84px;
+        height: 152px;
+      }
+    }
+
+    /* Operator Container (+, -, =) */
+    .op-box {
+      position: relative;
+      width: 58px;
+      height: 124px;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .op-box {
+        width: 72px;
+        height: 152px;
+      }
+    }
+
+    /* Base Matchstick Slot */
+    .slot {
+      position: absolute;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.18s ease,
+                  background 0.18s ease,
+                  opacity 0.18s ease;
+    }
+
+    /* Horizontal Segment Dimensions */
+    .slot.horiz {
+      height: 12px;
+      width: 44px;
+      left: 12px;
+    }
+    @media (min-width: 640px) {
+      .slot.horiz {
+        height: 14px;
+        width: 56px;
+        left: 14px;
+      }
+    }
+
+    /* Vertical Segment Dimensions */
+    .slot.vert {
+      width: 12px;
+      height: 44px;
+    }
+    @media (min-width: 640px) {
+      .slot.vert {
+        width: 14px;
+        height: 56px;
+      }
+    }
+
+    /* 7-Segment Positions (Mobile & Desktop) */
+    .seg-a { top: 4px; }
+    .seg-g { top: 56px; }
+    .seg-d { top: 108px; }
+
+    .seg-f { top: 13px; left: 3px; }
+    .seg-b { top: 13px; right: 3px; }
+    .seg-e { top: 65px; left: 3px; }
+    .seg-c { top: 65px; right: 3px; }
+
+    @media (min-width: 640px) {
+      .seg-a { top: 5px; }
+      .seg-g { top: 69px; }
+      .seg-d { top: 133px; }
+
+      .seg-f { top: 16px; left: 4px; }
+      .seg-b { top: 16px; right: 4px; }
+      .seg-e { top: 80px; left: 4px; }
+      .seg-c { top: 80px; right: 4px; }
+    }
+
+    /* Operator Segment Positions */
+    .op-horiz {
+      height: 12px;
+      width: 46px;
+      top: 56px;
+      left: 6px;
+    }
+    .op-vert {
+      width: 12px;
+      height: 46px;
+      top: 39px;
+      left: 23px;
+    }
+    .eq-top {
+      height: 12px;
+      width: 44px;
+      top: 44px;
+      left: 7px;
+      cursor: default;
+    }
+    .eq-bot {
+      height: 12px;
+      width: 44px;
+      top: 68px;
+      left: 7px;
+      cursor: default;
+    }
+
+    @media (min-width: 640px) {
+      .op-horiz {
+        height: 14px;
+        width: 58px;
+        top: 69px;
+        left: 7px;
+      }
+      .op-vert {
+        width: 14px;
+        height: 58px;
+        top: 47px;
+        left: 29px;
+      }
+      .eq-top {
+        height: 14px;
+        width: 54px;
+        top: 54px;
+        left: 9px;
+      }
+      .eq-bot {
+        height: 14px;
+        width: 54px;
+        top: 84px;
+        left: 9px;
+      }
+    }
+
+    /* Empty Groove Slot */
+    .slot.empty {
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px dashed rgba(255, 255, 255, 0.25);
+    }
+
+    .slot.empty.can-drop {
+      background: rgba(250, 204, 21, 0.16);
+      border: 2px dashed #fde047;
+      animation: pulseSlot 1.2s infinite ease-in-out;
+    }
+
+    .slot.empty.can-drop:hover {
+      background: rgba(250, 204, 21, 0.38);
+      transform: scale(1.08);
+    }
+
+    @keyframes pulseSlot {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+
+    /* Active Wooden Matchstick with Red Tip */
+    .slot.active {
+      background: linear-gradient(90deg, #f3d299 0%, #e4b56b 78%, #dc2626 80%, #b91c1c 100%);
+      border: 1.5px solid #92400e;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+    }
+
+    .slot.active.vert,
+    .slot.active.op-vert {
+      background: linear-gradient(180deg, #dc2626 0%, #b91c1c 20%, #f3d299 22%, #e4b56b 100%);
+    }
+
+    .slot.active:not(.fixed-eq):hover {
+      transform: scale(1.09);
+      box-shadow: 0 0 14px rgba(253, 224, 71, 0.8), 0 4px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Picked-Up Matchstick State */
+    .slot.picked {
+      background: linear-gradient(90deg, #fef08a 0%, #fde047 75%, #ef4444 78%, #dc2626 100%);
+      border: 2px solid #ffffff;
+      transform: translateY(-7px) scale(1.14);
+      box-shadow: 0 0 20px #facc15, 0 10px 16px rgba(0, 0, 0, 0.55);
+      z-index: 20;
+    }
+
+    .slot.picked.vert,
+    .slot.picked.op-vert {
+      background: linear-gradient(180deg, #ef4444 0%, #dc2626 22%, #fef08a 25%, #fde047 100%);
+    }
+
+    /* Playful Tactile Buttons */
+    .btn-3d {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25) !important;
+    }
+
+    /* Shake Animation on Wrong Equation */
+    @keyframes shakeBoard {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .shake {
+      animation: shakeBoard 0.42s ease-in-out;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-5">
+
+  <!-- Confetti Layer -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Main Game Card -->
+  <main class="tabletop-card w-full max-w-2xl p-4 sm:p-7 mx-auto">
+
+    <!-- Top Header: Level, Title, Stars, Sound -->
+    <header class="flex items-center justify-between gap-2 mb-3 sm:mb-4">
+      <div class="flex items-center gap-2">
+        <span id="level-badge" class="bg-amber-500 text-white font-bold text-sm sm:text-base px-3.5 py-1.5 rounded-full shadow-sm">
+          Level 1 / 5
+        </span>
+        <div class="flex items-center gap-1 bg-amber-100 border-2 border-amber-300 px-3 py-1 rounded-full">
+          <span class="text-lg">⭐</span>
+          <span id="score-display" class="font-bold text-amber-900 text-sm sm:text-base">0</span>
+        </div>
+      </div>
+
+      <h1 class="hidden sm:block text-xl font-bold text-amber-900 tracking-tight">
+        🔥 Matchstick Math
+      </h1>
+
+      <button
+        id="mute-btn"
+        onclick="toggleMute()"
+        title="Toggle Sound"
+        class="btn-3d bg-amber-100 hover:bg-amber-200 text-amber-900 border-2 border-amber-300 rounded-full w-10 h-10 flex items-center justify-center text-lg shadow-[0_3px_0_#fcd34d] cursor-pointer"
+      >
+        🔊
+      </button>
+    </header>
+
+    <!-- Instruction / Live Status Banner -->
+    <div id="status-banner" class="bg-amber-50 border-2 border-amber-200 rounded-2xl px-4 py-2.5 mb-4 text-center transition-all">
+      <p id="status-text" class="text-amber-950 font-semibold text-sm sm:text-base">
+        Move <span class="text-red-600 font-bold underline">1 matchstick</span> to make the equation true!
+      </p>
+    </div>
+
+    <!-- Interactive Matchstick Play Mat -->
+    <section id="play-mat" class="play-mat px-3 py-6 sm:px-6 sm:py-8 mb-4 flex items-center justify-center">
+      <div id="equation-board" class="flex items-center justify-center gap-1.5 sm:gap-3">
+        <!-- Matchstick digits and operators rendered here via JS -->
+      </div>
+    </section>
+
+    <!-- Hint Box (Hidden until toggled) -->
+    <div id="hint-box" class="hidden bg-sky-50 border-2 border-sky-300 text-sky-900 rounded-2xl px-4 py-2.5 mb-4 text-center text-sm sm:text-base font-medium">
+      💡 <span id="hint-text"></span>
+    </div>
+
+    <!-- Action Buttons Row -->
+    <footer class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+      <button
+        id="reset-btn"
+        onclick="resetLevel()"
+        class="btn-3d bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm sm:text-base px-4 sm:px-5 py-2.5 rounded-2xl shadow-[0_4px_0_#be123c] cursor-pointer flex items-center gap-1.5"
+      >
+        🔄 Reset Stick
+      </button>
+
+      <button
+        id="hint-btn"
+        onclick="showHint()"
+        class="btn-3d bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm sm:text-base px-4 sm:px-5 py-2.5 rounded-2xl shadow-[0_4px_0_#0369a1] cursor-pointer flex items-center gap-1.5"
+      >
+        💡 Hint
+      </button>
+
+      <button
+        id="next-btn"
+        onclick="nextLevel()"
+        class="hidden btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm sm:text-base px-5 sm:px-6 py-2.5 rounded-2xl shadow-[0_4px_0_#047857] cursor-pointer flex items-center gap-1.5 animate-bounce"
+      >
+        Next Level ➡️
+      </button>
+    </footer>
+
+  </main>
+
+  <script>
+    /**
+     * 7-Segment Lookup Map for Digits 0-9
+     * Segment order: [a (top), b (top-right), c (bottom-right), d (bottom), e (bottom-left), f (top-left), g (middle)]
+     */
+    const DIGIT_SEGMENTS = {
+      0: [1, 1, 1, 1, 1, 1, 0],
+      1: [0, 1, 1, 0, 0, 0, 0],
+      2: [1, 1, 0, 1, 1, 0, 1],
+      3: [1, 1, 1, 1, 0, 0, 1],
+      4: [0, 1, 1, 0, 0, 1, 1],
+      5: [1, 0, 1, 1, 0, 1, 1],
+      6: [1, 0, 1, 1, 1, 1, 1],
+      7: [1, 1, 1, 0, 0, 0, 0],
+      8: [1, 1, 1, 1, 1, 1, 1],
+      9: [1, 1, 1, 1, 0, 1, 1]
+    };
+
+    const SEGMENT_CLASSES = [
+      "horiz seg-a",
+      "vert seg-b",
+      "vert seg-c",
+      "horiz seg-d",
+      "vert seg-e",
+      "vert seg-f",
+      "horiz seg-g"
+    ];
+
+    /**
+     * Verified 5-Level Puzzle Curriculum
+     */
+    const PUZZLES = [
+      {
+        left: 6,
+        op: "+",
+        right: 4,
+        result: 4,
+        hint: "Try turning the '+' into a '-', or change the 6 into a 0!"
+      },
+      {
+        left: 3,
+        op: "+",
+        right: 3,
+        result: 8,
+        hint: "Slide one stick on either 3 to turn it into a 5."
+      },
+      {
+        left: 9,
+        op: "+",
+        right: 3,
+        result: 5,
+        hint: "Take a stick from the '+' and give it to the 9."
+      },
+      {
+        left: 5,
+        op: "+",
+        right: 7,
+        result: 2,
+        hint: "Borrow the vertical stick from '+' to turn 5 into 9."
+      },
+      {
+        left: 8,
+        op: "-",
+        right: 3,
+        result: 9,
+        hint: "Take the top-right stick from 8 and place it on the '-' sign!"
+      }
+    ];
+
+    // Game State
+    let currentLevel = 0;
+    let score = 0;
+    let isMuted = false;
+    let levelSolved = false;
+
+    // Board segment state:
+    // left: [7 booleans], op: [horiz, vert], right: [7 booleans], result: [7 booleans]
+    let boardState = null;
+
+    // Currently picked-up stick: { part: 'left'|'op'|'right'|'result', index: number } or null
+    let pickedStick = null;
+
+    // Web Audio API Context
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          audioCtx = new AudioContext();
+        }
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playSound(type) {
+      if (isMuted) return;
+      initAudio();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+
+      if (type === "pickup" || type === "place") {
+        // Warm wooden tap sound
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(type === "pickup" ? 360 : 280, now);
+        osc.frequency.exponentialRampToValueAtTime(type === "pickup" ? 540 : 180, now + 0.08);
+        gain.gain.setValueAtTime(0.25, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.09);
+      } else if (type === "wrong") {
+        // Gentle low double-boop
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.linearRampToValueAtTime(140, now + 0.24);
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } else if (type === "win") {
+        // Cheerful major arpeggio chime
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.22, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.35);
+        });
+      }
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById("mute-btn").textContent = isMuted ? "🔇" : "🔊";
+    }
+
+    /**
+     * Load a level into boardState
+     */
+    function loadLevel(index) {
+      const p = PUZZLES[index];
+      boardState = {
+        left: [...DIGIT_SEGMENTS[p.left]],
+        op: [1, p.op === "+" ? 1 : 0], // [horizontal bar, vertical bar]
+        right: [...DIGIT_SEGMENTS[p.right]],
+        result: [...DIGIT_SEGMENTS[p.result]]
+      };
+
+      pickedStick = null;
+      levelSolved = false;
+
+      // Update UI badges & buttons
+      document.getElementById("level-badge").textContent = `Level ${index + 1} / ${PUZZLES.length}`;
+      document.getElementById("score-display").textContent = score;
+      document.getElementById("hint-box").classList.add("hidden");
+      document.getElementById("next-btn").classList.add("hidden");
+      document.getElementById("reset-btn").classList.remove("hidden");
+
+      setStatus(
+        'Move <span class="text-red-600 font-bold underline">1 matchstick</span> to make the equation true!',
+        "amber"
+      );
+
+      renderBoard();
+    }
+
+    function resetLevel() {
+      playSound("pickup");
+      loadLevel(currentLevel);
+    }
+
+    function showHint() {
+      playSound("pickup");
+      const hintBox = document.getElementById("hint-box");
+      document.getElementById("hint-text").textContent = PUZZLES[currentLevel].hint;
+      hintBox.classList.remove("hidden");
+    }
+
+    function nextLevel() {
+      playSound("pickup");
+      if (currentLevel < PUZZLES.length - 1) {
+        currentLevel++;
+        loadLevel(currentLevel);
+      } else {
+        // Restart from Level 1 after completing all 5
+        currentLevel = 0;
+        loadLevel(0);
+      }
+    }
+
+    /**
+     * Update the top feedback banner
+     */
+    function setStatus(htmlMessage, theme = "amber") {
+      const banner = document.getElementById("status-banner");
+      const text = document.getElementById("status-text");
+
+      banner.className = "rounded-2xl px-4 py-2.5 mb-4 text-center transition-all border-2 ";
+      if (theme === "amber") {
+        banner.className += "bg-amber-50 border-amber-200 text-amber-950";
+      } else if (theme === "picked") {
+        banner.className += "bg-yellow-100 border-yellow-400 text-amber-950 shadow-sm";
+      } else if (theme === "success") {
+        banner.className += "bg-emerald-100 border-emerald-400 text-emerald-950 shadow-sm";
+      } else if (theme === "error") {
+        banner.className += "bg-rose-100 border-rose-400 text-rose-950";
+      }
+
+      text.innerHTML = htmlMessage;
+    }
+
+    /**
+     * Decode a 7-segment array back into a digit (0-9), or null if invalid shape
+     */
+    function decodeDigit(segments) {
+      for (let d = 0; d <= 9; d++) {
+        const target = DIGIT_SEGMENTS[d];
+        let match = true;
+        for (let i = 0; i < 7; i++) {
+          if (segments[i] !== target[i]) {
+            match = false;
+            break;
+          }
+        }
+        if (match) return d;
+      }
+      return null;
+    }
+
+    /**
+     * Decode the operator array [horiz, vert] into '+' or '-', or null if invalid
+     */
+    function decodeOperator(opSegments) {
+      if (opSegments[0] === 1 && opSegments[1] === 1) return "+";
+      if (opSegments[0] === 1 && opSegments[1] === 0) return "-";
+      return null;
+    }
+
+    /**
+     * Handle clicking on any interactive slot
+     */
+    function handleSlotClick(part, index) {
+      if (levelSolved) return;
+
+      const isActive = boardState[part][index] === 1;
+
+      // Case 1: Nothing picked up yet -> Pick up an active stick
+      if (!pickedStick) {
+        if (!isActive) return;
+        pickedStick = { part, index };
+        playSound("pickup");
+        setStatus(
+          '🔥 <strong>1 Matchstick Picked Up!</strong> Click any glowing empty slot to place it.',
+          "picked"
+        );
+        renderBoard();
+        return;
+      }
+
+      // Case 2: Clicked the exact same stick that is picked up -> Put it back down
+      if (pickedStick.part === part && pickedStick.index === index) {
+        pickedStick = null;
+        playSound("place");
+        setStatus(
+          'Move <span class="text-red-600 font-bold underline">1 matchstick</span> to make the equation true!',
+          "amber"
+        );
+        renderBoard();
+        return;
+      }
+
+      // Case 3: Clicked another active stick -> Switch selection to that stick
+      if (isActive) {
+        pickedStick = { part, index };
+        playSound("pickup");
+        setStatus(
+          '🔥 <strong>1 Matchstick Picked Up!</strong> Click any glowing empty slot to place it.',
+          "picked"
+        );
+        renderBoard();
+        return;
+      }
+
+      // Case 4: Clicked an empty slot -> Place the picked-up matchstick!
+      boardState[pickedStick.part][pickedStick.index] = 0;
+      boardState[part][index] = 1;
+      pickedStick = null;
+      playSound("place");
+      renderBoard();
+
+      // Evaluate the new equation after placing the single matchstick
+      evaluateEquation();
+    }
+
+    /**
+     * Check if the resulting equation is valid and mathematically true
+     */
+    function evaluateEquation() {
+      const leftVal = decodeDigit(boardState.left);
+      const opVal = decodeOperator(boardState.op);
+      const rightVal = decodeDigit(boardState.right);
+      const resVal = decodeDigit(boardState.result);
+
+      let isTrue = false;
+      if (leftVal !== null && opVal !== null && rightVal !== null && resVal !== null) {
+        const computed = opVal === "+" ? leftVal + rightVal : leftVal - rightVal;
+        if (computed === resVal) {
+          isTrue = true;
+        }
+      }
+
+      if (isTrue) {
+        levelSolved = true;
+        score += 100;
+        document.getElementById("score-display").textContent = score;
+        playSound("win");
+        launchConfetti();
+
+        const isLastLevel = currentLevel === PUZZLES.length - 1;
+        const nextBtn = document.getElementById("next-btn");
+        nextBtn.textContent = isLastLevel ? "Play Again 🔄" : "Next Level ➡️";
+        nextBtn.classList.remove("hidden");
+
+        setStatus(
+          isLastLevel
+            ? `🏆 <strong>AMAZING!</strong> ${leftVal} ${opVal} ${rightVal} = ${resVal}! You beat all 5 levels!`
+            : `🎉 <strong>Awesome!</strong> ${leftVal} ${opVal} ${rightVal} = ${resVal} is TRUE!`,
+          "success"
+        );
+      } else {
+        // Incorrect move: gentle feedback + auto reset after a short pause so kids can immediately try again
+        playSound("wrong");
+        const mat = document.getElementById("play-mat");
+        mat.classList.remove("shake");
+        void mat.offsetWidth; // trigger reflow
+        mat.classList.add("shake");
+
+        setStatus(
+          '🤔 <strong>Not quite!</strong> Try moving a different stick...',
+          "error"
+        );
+
+        setTimeout(() => {
+          if (!levelSolved) {
+            loadLevel(currentLevel);
+          }
+        }, 1250);
+      }
+    }
+
+    /**
+     * Render the entire interactive equation board
+     */
+    function renderBoard() {
+      const board = document.getElementById("equation-board");
+      board.innerHTML = "";
+
+      // 1. Left Digit
+      board.appendChild(createDigitElement("left", boardState.left));
+
+      // 2. Operator (+ or -)
+      board.appendChild(createOperatorElement(boardState.op));
+
+      // 3. Right Digit
+      board.appendChild(createDigitElement("right", boardState.right));
+
+      // 4. Equals Sign (=)
+      board.appendChild(createEqualsElement());
+
+      // 5. Result Digit
+      board.appendChild(createDigitElement("result", boardState.result));
+    }
+
+    function createDigitElement(partName, segments) {
+      const box = document.createElement("div");
+      box.className = "digit-box";
+
+      segments.forEach((active, idx) => {
+        const slot = document.createElement("div");
+        const isPicked = pickedStick && pickedStick.part === partName && pickedStick.index === idx;
+
+        let stateClass = active ? "active" : "empty";
+        if (isPicked) stateClass += " picked";
+        if (!active && pickedStick) stateClass += " can-drop";
+
+        slot.className = `slot ${SEGMENT_CLASSES[idx]} ${stateClass}`;
+        slot.onclick = () => handleSlotClick(partName, idx);
+        box.appendChild(slot);
+      });
+
+      return box;
+    }
+
+    function createOperatorElement(opSegments) {
+      const box = document.createElement("div");
+      box.className = "op-box";
+
+      const opClasses = ["op-horiz", "op-vert"];
+      opSegments.forEach((active, idx) => {
+        const slot = document.createElement("div");
+        const isPicked = pickedStick && pickedStick.part === "op" && pickedStick.index === idx;
+
+        let stateClass = active ? "active" : "empty";
+        if (isPicked) stateClass += " picked";
+        if (!active && pickedStick) stateClass += " can-drop";
+
+        slot.className = `slot ${opClasses[idx]} ${stateClass}`;
+        slot.onclick = () => handleSlotClick("op", idx);
+        box.appendChild(slot);
+      });
+
+      return box;
+    }
+
+    function createEqualsElement() {
+      const box = document.createElement("div");
+      box.className = "op-box";
+
+      ["eq-top", "eq-bot"].forEach((cls) => {
+        const stick = document.createElement("div");
+        stick.className = `slot ${cls} active fixed-eq`;
+        box.appendChild(stick);
+      });
+
+      return box;
+    }
+
+    /**
+     * Celebratory Confetti Burst
+     */
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#f59e0b", "#ef4444", "#10b981", "#3b82f6", "#a855f7", "#facc15"];
+      const particles = Array.from({ length: 85 }, () => ({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 180,
+        y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 14,
+        vy: -Math.random() * 12 - 4,
+        size: Math.random() * 8 + 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotation: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 12
+      }));
+
+      let frame = 0;
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.35; // gravity
+          p.rotation += p.vRot;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        });
+
+        frame++;
+        if (frame < 95) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      animateConfetti();
+    }
+
+    // Start Level 1 on Load
+    window.onload = () => {
+      loadLevel(0);
+    };
+  </script>
+</body>
+</html>

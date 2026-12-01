@@ -1,0 +1,449 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fredoka', system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-body);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom scrollbar for lesson modals on classroom projector */
+.codex-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.codex-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+.codex-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+}
+.codex-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* PowerPoint slide-in transitions */
+@keyframes pptSlideInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(64px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes pptSlideInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-64px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.ppt-slide-next {
+  animation: pptSlideInRight 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ppt-slide-prev {
+  animation: pptSlideInLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pptCubeNext {
+  0% {
+    opacity: 0.25;
+    transform: perspective(1400px) rotateY(32deg) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes pptCubePrev {
+  0% {
+    opacity: 0.25;
+    transform: perspective(1400px) rotateY(-32deg) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg) scale(1);
+  }
+}
+
+.ppt-cube-next {
+  transform-origin: center center;
+  animation: pptCubeNext 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ppt-cube-prev {
+  transform-origin: center center;
+  animation: pptCubePrev 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes pptGlitchShake {
+  0% { transform: translate(0, 0) skewX(0deg); }
+  20% { transform: translate(-8px, 3px) skewX(2.5deg); }
+  40% { transform: translate(8px, -3px) skewX(-2.5deg); }
+  65% { transform: translate(-4px, 2px) skewX(1.2deg); }
+  100% { transform: translate(0, 0) skewX(0deg); }
+}
+
+.ppt-glitch-active {
+  animation: pptGlitchShake 0.42s steps(2, end) both;
+}
+
+/* Dual-Layer Directional Kinetic PowerPoint Transitions */
+.ppt-stage-3d {
+  perspective: 1900px;
+}
+
+/* 1. 3D Cube Turn */
+@keyframes pptEnterCubeNext {
+  0% { opacity: 0.35; transform: translateX(32%) rotateY(38deg) scale(0.9); }
+  100% { opacity: 1; transform: translateX(0) rotateY(0deg) scale(1); }
+}
+@keyframes pptExitCubeNext {
+  0% { opacity: 1; transform: translateX(0) rotateY(0deg) scale(1); }
+  100% { opacity: 0; transform: translateX(-38%) rotateY(-38deg) scale(0.86); }
+}
+@keyframes pptEnterCubePrev {
+  0% { opacity: 0.35; transform: translateX(-32%) rotateY(-38deg) scale(0.9); }
+  100% { opacity: 1; transform: translateX(0) rotateY(0deg) scale(1); }
+}
+@keyframes pptExitCubePrev {
+  0% { opacity: 1; transform: translateX(0) rotateY(0deg) scale(1); }
+  100% { opacity: 0; transform: translateX(38%) rotateY(38deg) scale(0.86); }
+}
+.ppt-enter-cube-next { transform-origin: right center; animation: pptEnterCubeNext 0.56s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ppt-exit-cube-next { transform-origin: left center; animation: pptExitCubeNext 0.54s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ppt-enter-cube-prev { transform-origin: left center; animation: pptEnterCubePrev 0.56s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ppt-exit-cube-prev { transform-origin: right center; animation: pptExitCubePrev 0.54s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* 2. Morph Portal Zoom */
+@keyframes pptEnterMorphNext {
+  0% { opacity: 0; transform: scale(0.86) translateY(18px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes pptExitMorphNext {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+@keyframes pptEnterMorphPrev {
+  0% { opacity: 0; transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes pptExitMorphPrev {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.86); }
+}
+.ppt-enter-morph-next { animation: pptEnterMorphNext 0.52s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.ppt-exit-morph-next { animation: pptExitMorphNext 0.48s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.ppt-enter-morph-prev { animation: pptEnterMorphPrev 0.52s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.ppt-exit-morph-prev { animation: pptExitMorphPrev 0.48s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* 3. Blueprint Sweep Unroll */
+@keyframes pptEnterUnrollNext {
+  0% { opacity: 0.25; transform: translateX(18%) scaleX(0.72); }
+  100% { opacity: 1; transform: translateX(0) scaleX(1); }
+}
+@keyframes pptExitUnrollNext {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.95) translateX(-28px); }
+}
+@keyframes pptEnterUnrollPrev {
+  0% { opacity: 0.25; transform: translateX(-18%) scaleX(0.72); }
+  100% { opacity: 1; transform: translateX(0) scaleX(1); }
+}
+@keyframes pptExitUnrollPrev {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.95) translateX(28px); }
+}
+.ppt-enter-unroll-next { transform-origin: right center; animation: pptEnterUnrollNext 0.54s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ppt-exit-unroll-next { transform-origin: left center; animation: pptExitUnrollNext 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ppt-enter-unroll-prev { transform-origin: left center; animation: pptEnterUnrollPrev 0.54s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ppt-exit-unroll-prev { transform-origin: right center; animation: pptExitUnrollPrev 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* 4. Accordion Vertical Split-Reveal */
+@keyframes pptEnterAccordionNext {
+  0% { opacity: 0.15; transform: scaleY(0.28) scaleX(0.96); }
+  100% { opacity: 1; transform: scaleY(1) scaleX(1); }
+}
+@keyframes pptExitAccordionNext {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.92); }
+}
+@keyframes pptEnterAccordionPrev {
+  0% { opacity: 0.15; transform: scaleX(0.28) scaleY(0.96); }
+  100% { opacity: 1; transform: scaleX(1) scaleY(1); }
+}
+@keyframes pptExitAccordionPrev {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.92); }
+}
+.ppt-enter-accordion-next { transform-origin: center center; animation: pptEnterAccordionNext 0.52s cubic-bezier(0.2, 0.95, 0.3, 1) both; }
+.ppt-exit-accordion-next { transform-origin: center center; animation: pptExitAccordionNext 0.48s cubic-bezier(0.2, 0.95, 0.3, 1) both; }
+.ppt-enter-accordion-prev { transform-origin: center center; animation: pptEnterAccordionPrev 0.52s cubic-bezier(0.2, 0.95, 0.3, 1) both; }
+.ppt-exit-accordion-prev { transform-origin: center center; animation: pptExitAccordionPrev 0.48s cubic-bezier(0.2, 0.95, 0.3, 1) both; }
+
+/* 5. Origami Card Flip */
+@keyframes pptEnterOrigamiNext {
+  0% { opacity: 0; transform: perspective(1700px) rotateX(-16deg) rotateY(22deg) translateY(28px) scale(0.9); }
+  100% { opacity: 1; transform: perspective(1700px) rotateX(0deg) rotateY(0deg) translateY(0) scale(1); }
+}
+@keyframes pptExitOrigamiNext {
+  0% { opacity: 1; transform: perspective(1700px) rotateX(0deg) rotateY(0deg) scale(1); }
+  100% { opacity: 0; transform: perspective(1700px) rotateX(14deg) rotateY(-20deg) translateY(-22px) scale(0.88); }
+}
+@keyframes pptEnterOrigamiPrev {
+  0% { opacity: 0; transform: perspective(1700px) rotateX(16deg) rotateY(-22deg) translateY(-24px) scale(0.9); }
+  100% { opacity: 1; transform: perspective(1700px) rotateX(0deg) rotateY(0deg) translateY(0) scale(1); }
+}
+@keyframes pptExitOrigamiPrev {
+  0% { opacity: 1; transform: perspective(1700px) rotateX(0deg) rotateY(0deg) scale(1); }
+  100% { opacity: 0; transform: perspective(1700px) rotateX(-14deg) rotateY(20deg) translateY(22px) scale(0.88); }
+}
+.ppt-enter-origami-next { animation: pptEnterOrigamiNext 0.56s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.ppt-exit-origami-next { animation: pptExitOrigamiNext 0.52s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.ppt-enter-origami-prev { animation: pptEnterOrigamiPrev 0.56s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.ppt-exit-origami-prev { animation: pptExitOrigamiPrev 0.52s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* 6. Parallax Momentum Slide-Push */
+@keyframes pptEnterPushNext {
+  0% { opacity: 0.7; transform: translateX(100%); box-shadow: -24px 0 48px rgba(15,23,42,0.35); }
+  100% { opacity: 1; transform: translateX(0); box-shadow: none; }
+}
+@keyframes pptExitPushNext {
+  0% { opacity: 1; transform: translateX(0) scale(1); }
+  100% { opacity: 0.25; transform: translateX(-34%) scale(0.94); }
+}
+@keyframes pptEnterPushPrev {
+  0% { opacity: 0.7; transform: translateX(-100%); box-shadow: 24px 0 48px rgba(15,23,42,0.35); }
+  100% { opacity: 1; transform: translateX(0); box-shadow: none; }
+}
+@keyframes pptExitPushPrev {
+  0% { opacity: 1; transform: translateX(0) scale(1); }
+  100% { opacity: 0.25; transform: translateX(34%) scale(0.94); }
+}
+.ppt-enter-push-next { animation: pptEnterPushNext 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ppt-exit-push-next { animation: pptExitPushNext 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ppt-enter-push-prev { animation: pptEnterPushPrev 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ppt-exit-push-prev { animation: pptExitPushPrev 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Back-compat aliases */
+.ppt-kinetic-cube-turn { animation: pptEnterCubeNext 0.56s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ppt-kinetic-morph-zoom { animation: pptEnterMorphNext 0.52s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.ppt-kinetic-blueprint-unroll { animation: pptEnterUnrollNext 0.56s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ppt-kinetic-accordion-reveal { animation: pptEnterAccordionNext 0.54s cubic-bezier(0.2, 0.95, 0.3, 1) both; }
+.ppt-kinetic-origami-flip { animation: pptEnterOrigamiNext 0.56s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.ppt-kinetic-slide-push { animation: pptEnterPushNext 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Choreographed Masked Text & Diagram Stagger Reveals */
+@keyframes pptEyebrowDrop {
+  0% { opacity: 0; transform: translateY(-12px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.ppt-anim-eyebrow {
+  animation: pptEyebrowDrop 0.44s cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+}
+
+@keyframes pptTitleMaskedReveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translateY(14px);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0% 0 0);
+    transform: translateY(0);
+  }
+}
+.ppt-anim-title {
+  animation: pptTitleMaskedReveal 0.62s cubic-bezier(0.19, 1, 0.22, 1) 130ms both;
+}
+
+@keyframes pptUnderlineExpand {
+  0% { transform: scaleX(0); opacity: 0.25; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+.ppt-anim-underline {
+  transform-origin: left center;
+  animation: pptUnderlineExpand 0.56s cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+}
+
+@keyframes pptCardGlideUp {
+  0% { opacity: 0; transform: translateY(22px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.ppt-anim-card {
+  animation: pptCardGlideUp 0.52s cubic-bezier(0.19, 1, 0.22, 1) calc(220ms + var(--stagger, 0) * 95ms) both;
+}
+
+@keyframes pptBulletFanIn {
+  0% { opacity: 0; transform: translateX(-20px) translateY(8px); }
+  100% { opacity: 1; transform: translateX(0) translateY(0); }
+}
+.ppt-anim-bullet {
+  animation: pptBulletFanIn 0.48s cubic-bezier(0.19, 1, 0.22, 1) calc(280ms + var(--stagger, 0) * 105ms) both;
+}
+
+@keyframes pptPopFocus {
+  0% { opacity: 0; transform: translateY(4px) scale(0.88); }
+  65% { opacity: 1; transform: translateY(-1px) scale(1.04); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.ppt-anim-pop {
+  display: inline-block;
+  animation: pptPopFocus 0.48s cubic-bezier(0.22, 1, 0.36, 1) calc(340ms + var(--stagger, 0) * 85ms) both;
+}
+
+@keyframes pptMarkerSweep {
+  0% { background-size: 0% 100%; }
+  100% { background-size: 100% 100%; }
+}
+.ppt-keyword-sweep {
+  display: inline;
+  padding: 0.04em 0.28em;
+  border-radius: 0.32em;
+  background-image: linear-gradient(120deg, rgba(253, 224, 71, 0.55) 0%, rgba(250, 204, 21, 0.68) 100%);
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 100% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: pptMarkerSweep 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(380ms + var(--stagger, 0) * 85ms) both;
+}
+
+.ppt-grid-pattern {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@keyframes bacaoWaveFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+.ppt-bacao-wave {
+  animation: bacaoWaveFloat 2.4s ease-in-out infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+canvas {
+  touch-action: none;
+}
+
+@keyframes energizerInputShake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-11px); }
+  30% { transform: translateX(10px); }
+  45% { transform: translateX(-8px); }
+  60% { transform: translateX(7px); }
+  75% { transform: translateX(-4px); }
+}
+
+.energizer-shake {
+  animation: energizerInputShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Matchstick Math Puzzle Game styles */
+@keyframes matchPulseSlot {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+@keyframes matchShakeBoard {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.matchstick-shake {
+  animation: matchShakeBoard 0.42s ease-in-out;
+}
+
+.matchstick-slot-empty {
+  background: rgba(255, 255, 255, 0.07);
+  border: 2px dashed rgba(255, 255, 255, 0.25);
+}
+
+.matchstick-slot-drop {
+  background: rgba(250, 204, 21, 0.18);
+  border: 2px dashed #fde047;
+  animation: matchPulseSlot 1.2s infinite ease-in-out;
+}
+
+.matchstick-slot-drop:hover {
+  background: rgba(250, 204, 21, 0.4);
+  transform: scale(1.08);
+}
+
+.matchstick-stick-h {
+  background: linear-gradient(90deg, #f3d299 0%, #e4b56b 78%, #dc2626 80%, #b91c1c 100%);
+  border: 1.5px solid #92400e;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+.matchstick-stick-v {
+  background: linear-gradient(180deg, #dc2626 0%, #b91c1c 20%, #f3d299 22%, #e4b56b 100%);
+  border: 1.5px solid #92400e;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+.matchstick-stick-picked-h {
+  background: linear-gradient(90deg, #fef08a 0%, #fde047 75%, #ef4444 78%, #dc2626 100%);
+  border: 2px solid #ffffff;
+  transform: translateY(-7px) scale(1.14);
+  box-shadow: 0 0 20px #facc15, 0 10px 16px rgba(0, 0, 0, 0.55);
+  z-index: 20;
+}
+
+.matchstick-stick-picked-v {
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 22%, #fef08a 25%, #fde047 100%);
+  border: 2px solid #ffffff;
+  transform: translateY(-7px) scale(1.14);
+  box-shadow: 0 0 20px #facc15, 0 10px 16px rgba(0, 0, 0, 0.55);
+  z-index: 20;
+}
+
+
+
+
